@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { motion } from "framer-motion";
-import { ServiceDetail } from "./OurProducts";
+import { ServiceDetail } from "./OurServices";
 
 interface OurServiceMobileProps {
   services: ServiceDetail[];

@@ -76,8 +76,8 @@ const Header: React.FC<HeaderProps> = ({
     const cleanPath = pathname ? pathname.replace(/\/$/, "") || "/" : "/";
     if (cleanPath === "/about-us") return "About Us";
     if (cleanPath === "/contact-us") return "Contact Us";
-    if (cleanPath === "/blog") return "Blog";
-    if (cleanPath === "/careers") return "Career";
+    if (cleanPath === "/blog" || cleanPath.startsWith("/blog/")) return "Blog";
+    if (cleanPath === "/careers" || cleanPath.startsWith("/careers/")) return "Career";
     if (cleanPath.startsWith("/our-products")) return "Products";
     if (cleanPath.startsWith("/our-services")) return "Services";
     if (cleanPath === "/") {
