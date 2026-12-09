@@ -130,6 +130,13 @@
   line-height: 1.4;
 }
 
+/* Keep legal links clear of the fixed WhatsApp button (right-8 + 56px) */
+@media (min-width: 640px) {
+  .site-footer-bottom {
+    padding-right: max(clamp(20px, 3.8vw, 60px), 112px);
+  }
+}
+
 .site-footer-legal a {
   text-decoration: underline;
   text-decoration-color: #c7a68d;

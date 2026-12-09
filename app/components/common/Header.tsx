@@ -331,7 +331,7 @@ const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Floating Navigation Bar */}
         <div className="absolute right-6 md:right-8 top-2 md:top-2.5 pointer-events-auto flex items-center">
-          <nav className="hidden md:flex items-center bg-[#f1f1f1]/90 backdrop-blur-md px-2 py-1.5 rounded-2xl shadow-xs border border-black/[0.04]">
+          <nav className="relative hidden md:flex items-center bg-[#f1f1f1]/90 backdrop-blur-md px-2 py-1.5 rounded-2xl shadow-xs border border-black/[0.04]">
             {navItems.map((item) => {
               const isActive = active === item.label;
               const isDropdownOpen = openDropdown === item.label;
@@ -340,7 +340,6 @@ const Header: React.FC<HeaderProps> = ({
               return (
                 <div
                   key={item.label}
-                  className="relative"
                   onMouseEnter={() => handleMouseEnter(item.label, item.hasDropdown)}
                   onMouseLeave={handleMouseLeave}
                 >
@@ -373,23 +372,23 @@ const Header: React.FC<HeaderProps> = ({
                   {/* Desktop Floating Dropdown Menu */}
                   {item.hasDropdown && dropdownList && dropdownList.length > 0 && isDropdownOpen && (
                     <div
-                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ${
+                      className={`absolute top-full right-0 pt-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ${
                         item.label === "Products"
-                          ? "w-[920px] max-w-[calc(100vw-2rem)]"
-                          : "w-[640px]"
+                          ? "w-[920px] max-w-[calc(100vw-6rem)]"
+                          : "w-[640px] max-w-[calc(100vw-6rem)]"
                       }`}
                       onMouseEnter={() => handleMouseEnter(item.label, true)}
                       onMouseLeave={handleMouseLeave}
                     >
-                      <div className="bg-white/95 backdrop-blur-xl border border-stone-200/90 shadow-2xl rounded-2xl p-4">
-                        <div className="px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#7A3602] font-[var(--font-inter)] border-b border-stone-100 mb-3">
+                      <div className="flex flex-col max-h-[calc(100dvh-8rem)] bg-white/95 backdrop-blur-xl border border-stone-200/90 shadow-2xl rounded-2xl p-4">
+                        <div className="shrink-0 px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#7A3602] font-[var(--font-inter)] border-b border-stone-100 mb-3">
                           Blogtec {item.label}
                         </div>
                         <div
                           className={
                             item.label === "Products"
-                              ? "grid grid-cols-3 gap-3"
-                              : "grid grid-cols-2 gap-2"
+                              ? "grid grid-cols-2 lg:grid-cols-3 gap-3 min-h-0 overflow-y-auto overscroll-contain pr-1"
+                              : "grid grid-cols-1 lg:grid-cols-2 gap-2 min-h-0 overflow-y-auto overscroll-contain pr-1"
                           }
                         >
                           {dropdownList.map((sub) => (
